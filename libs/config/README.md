@@ -17,7 +17,7 @@ system properties, if set.
 ### Dependency
 
 ```clojure
-com.biffweb/config {:mvn/version "2.0.6"}
+com.biffweb/config {:mvn/version "2.0.7"}
 ```
 
 ## Reference

@@ -9,8 +9,7 @@
             [ring.middleware.session :as session]
             [ring.middleware.session.cookie :as cookie]
             [ring.middleware.session.memory :as memory]
-            [ring.middleware.ssl :as ssl]
-            [taoensso.nippy :as nippy]))
+            [ring.middleware.ssl :as ssl]))
 
 (def ^:private status->message
   {400 "Bad Request"
@@ -64,7 +63,7 @@
        (:path-params ctx)
        (update :path-params #(update-vals % path/decode-uuid))))))
 
-(defn wrap-nippy-params [handler]
+(defn wrap-query-params [handler]
   (fn [ctx]
     (let [npy (or (get-in ctx [:params :npy])
                   (get-in ctx [:params "npy"]))]
@@ -72,11 +71,13 @@
        (if-not npy
          ctx
          (try
-           (let [value (nippy/fast-thaw (path/base64-decode npy))]
+           (let [value (path/decode-query-params npy)]
              (if (map? value)
                (update ctx :params merge value)
                ctx))
            (catch Exception _
+             ctx)
+           (catch StackOverflowError _
              ctx)))))))
 
 (defn wrap-resource [handler]
@@ -172,7 +173,7 @@
       wrap-csrf-protection
       wrap-session
       wrap-path-param-uuids
-      wrap-nippy-params
+      wrap-query-params
       muuntaja/wrap-params
       muuntaja/wrap-format
       (defaults/wrap-defaults

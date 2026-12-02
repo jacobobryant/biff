@@ -50,10 +50,30 @@
   (let [url  (ring/path "/search" {:term "two words" :page 2})
         npy  (get (codec/form-decode (subs url (inc (.indexOf url "?"))))
                   "npy")
-        seen ((ring/wrap-nippy-params :params)
+        seen ((ring/wrap-query-params :params)
               {:params {"npy" npy}})]
     (is (str/starts-with? url "/search?npy="))
     (is (= {"npy" npy :term "two words" :page 2} seen))))
+
+(deftest path-round-trips-query-param-types
+  (let [id     (UUID/fromString "1f936a6e-63cd-4ba1-8e21-566171a8233c")
+        params {:user/id id
+                :since   #inst "2026-12-01T00:00:00.000-00:00"
+                :status  :status/active
+                :ids     #{1 2 3}
+                :sort    [:created-at :desc]
+                :nested  {"k" 1.5}
+                :nothing nil}
+        url    (ring/path "/search" params)
+        npy    (get (codec/form-decode (subs url (inc (.indexOf url "?"))))
+                    "npy")]
+    (is (= (assoc params "npy" npy)
+           ((ring/wrap-query-params :params) {:params {"npy" npy}})))))
+
+#_{:clj-kondo/ignore [:deprecated-var]}
+(deftest wrap-nippy-params-is-deprecated-alias
+  (is (identical? ring/wrap-query-params ring/wrap-nippy-params))
+  (is (:deprecated (meta #'ring/wrap-nippy-params))))
 
 (deftest path-testing-mode-returns-unencoded-params
   (binding [ring/*testing* true]
@@ -149,12 +169,18 @@
            (handler {:path-params {:id encoded :slug "hello"}})))
     (is (nil? (handler {})))))
 
-(deftest nippy-param-middleware-ignores-invalid-values
-  (let [handler (ring/wrap-nippy-params :params)]
+(deftest query-param-middleware-ignores-invalid-values
+  (let [handler (ring/wrap-query-params :params)]
     (is (= {:npy "invalid" :existing true}
            (handler {:params {:npy "invalid" :existing true}})))
     (is (= {:existing true}
-           (handler {:params {:existing true}})))))
+           (handler {:params {:existing true}})))
+    (let [nested (byte-array (concat (repeat 6000 (unchecked-byte 0x91))
+                                     [1]))
+          npy    (.encodeToString (.withoutPadding
+                                   (java.util.Base64/getUrlEncoder))
+                                  nested)]
+      (is (= {:npy npy} (handler {:params {:npy npy}}))))))
 
 (deftest resource-middleware-serves-files-and-indexes
   (let [handler (ring/wrap-resource (constantly {:status 404}))

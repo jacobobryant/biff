@@ -1,7 +1,7 @@
 {:paths   ["src" "resources"]
  :deps    {org.clojure/clojure       {:mvn/version "1.12.5"}
            com.biffweb/core          {:local/root "../core"}
-           com.taoensso/nippy        {:mvn/version "3.6.2"}
+           com.cognitect/transit-clj {:mvn/version "1.1.363"}
            ring/ring-jetty-adapter   {:mvn/version "1.15.4"}
            ring/ring-defaults        {:mvn/version "0.7.0"}
            metosin/muuntaja          {:mvn/version "0.6.11"}

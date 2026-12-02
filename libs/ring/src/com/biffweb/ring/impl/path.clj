@@ -1,9 +1,10 @@
 (ns com.biffweb.ring.impl.path
   (:require [clojure.string :as str]
+            [cognitect.transit :as transit]
             [com.biffweb.core :as biff.core]
-            [ring.util.codec :as codec]
-            [taoensso.nippy :as nippy])
-  (:import [java.nio ByteBuffer]
+            [ring.util.codec :as codec])
+  (:import [java.io ByteArrayInputStream ByteArrayOutputStream]
+           [java.nio ByteBuffer]
            [java.util Base64 UUID]))
 
 (biff.core/register
@@ -17,6 +18,15 @@
 
 (defn base64-decode [^String s]
   (.decode (Base64/getUrlDecoder) s))
+
+(defn encode-query-params [query-params]
+  (let [out (ByteArrayOutputStream.)]
+    (transit/write (transit/writer out :msgpack) query-params)
+    (base64-encode (.toByteArray out))))
+
+(defn decode-query-params [^String s]
+  (transit/read (transit/reader (ByteArrayInputStream. (base64-decode s))
+                                :msgpack)))
 
 (defn- encode-path-param [x]
   (if (uuid? x)
@@ -55,7 +65,7 @@
     (str path
          "?"
          (codec/form-encode
-          {:npy (base64-encode (nippy/fast-freeze query-params))}))))
+          {:npy (encode-query-params query-params)}))))
 
 (defn path [path & args]
   (when-not (string? path)

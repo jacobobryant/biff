@@ -100,19 +100,19 @@ Updates :path-params on incoming requests, decoding any UUIDs encoded by
 `path`.
 ```
 
-### wrap-nippy-params
+### wrap-query-params
 
 [view source](../../src/com/biffweb/ring.clj#L117)
 
 ```
-(wrap-nippy-params handler)
+(wrap-query-params handler)
 
-Decodes Nippy-encoded params from `path` and merges them into :params.
+Decodes Transit-encoded query params and merges them into :params.
 ```
 
 ### wrap-resource
 
-[view source](../../src/com/biffweb/ring.clj#L122)
+[view source](../../src/com/biffweb/ring.clj#L124)
 
 ```
 (wrap-resource handler)
@@ -132,7 +132,7 @@ to the wrapped handler.
 
 ### wrap-internal-error
 
-[view source](../../src/com/biffweb/ring.clj#L137)
+[view source](../../src/com/biffweb/ring.clj#L139)
 
 ```
 (wrap-internal-error handler)
@@ -148,7 +148,7 @@ response.
 
 ### wrap-log-requests
 
-[view source](../../src/com/biffweb/ring.clj#L148)
+[view source](../../src/com/biffweb/ring.clj#L150)
 
 ```
 (wrap-log-requests handler)
@@ -158,7 +158,7 @@ Logs an info message after each request finishes.
 
 ### wrap-session
 
-[view source](../../src/com/biffweb/ring.clj#L153)
+[view source](../../src/com/biffweb/ring.clj#L155)
 
 ```
 (wrap-session handler)
@@ -196,7 +196,7 @@ Sets HttpOnly on the session cookie.
 
 ### wrap-ssl
 
-[view source](../../src/com/biffweb/ring.clj#L186)
+[view source](../../src/com/biffweb/ring.clj#L188)
 
 ```
 (wrap-ssl handler)
@@ -217,7 +217,7 @@ Incoming requests may have the following keys:
 
 ### wrap-site-defaults
 
-[view source](../../src/com/biffweb/ring.clj#L202)
+[view source](../../src/com/biffweb/ring.clj#L204)
 
 ```
 (wrap-site-defaults handler)
@@ -235,7 +235,7 @@ Includes:
 
 ### wrap-api-defaults
 
-[view source](../../src/com/biffweb/ring.clj#L215)
+[view source](../../src/com/biffweb/ring.clj#L217)
 
 ```
 (wrap-api-defaults handler)
@@ -250,7 +250,7 @@ Includes:
 
 ### wrap-base-defaults
 
-[view source](../../src/com/biffweb/ring.clj#L225)
+[view source](../../src/com/biffweb/ring.clj#L227)
 
 ```
 (wrap-base-defaults handler)
@@ -268,7 +268,7 @@ Includes:
 
 ### module
 
-[view source](../../src/com/biffweb/ring.clj#L240)
+[view source](../../src/com/biffweb/ring.clj#L242)
 
 ```
 (module)

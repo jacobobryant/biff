@@ -28,7 +28,7 @@ Babashka tasks.
 ### Dependency
 
 ```clojure
-com.biffweb/run {:mvn/version "2.0.6"}
+com.biffweb/run {:mvn/version "2.0.7"}
 ```
 
 ## Reference

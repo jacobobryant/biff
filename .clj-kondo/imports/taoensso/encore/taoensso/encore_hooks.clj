@@ -47,22 +47,19 @@
                                                (vals node-as-map))]
               (hooks/list-node
                [(hooks/token-node 'taoensso.encore/defalias)
-                (or alias src) (hooks/token-node src) attrs body])))))
+                (hooks/token-node (or alias (symbol (name src))))
+                (hooks/token-node src) attrs body])))))
        alias-nodes))}))
 
 (defn defn-cached
   [{:keys [node]}]
-  (let [[sym _opts binding-vec & body] (rest (:children node))]
+  (let [[sym _opts & body] (rest (:children node))]
     {:node
      (hooks/list-node
-       (list
-         (hooks/token-node 'def)
+       (list*
+         (hooks/token-node 'defn)
          sym
-         (hooks/list-node
-           (list*
-             (hooks/token-node 'fn)
-             binding-vec
-             body))))}))
+         body))}))
 
 (defn -def-impl
   [{:keys [node]} core-macro-sym]

@@ -38,7 +38,7 @@ Some resources:
 ### Dependency
 
 ```clojure
-com.biffweb/datastar {:mvn/version "2.0.6"}
+com.biffweb/datastar {:mvn/version "2.0.7"}
 ```
 
 ## Reference

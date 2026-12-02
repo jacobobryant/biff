@@ -17,7 +17,7 @@ using it.
 ### Dependency
 
 ```clojure
-com.biffweb/fx {:mvn/version "2.0.6"}
+com.biffweb/fx {:mvn/version "2.0.7"}
 ```
 
 ## Reference

@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.7 (2026-12-02)
+
+Addresses Nippy vulnerabilities
+[GHSA-3j76-gphv-mwch](https://github.com/taoensso/nippy/security/advisories/GHSA-3j76-gphv-mwch)
+and
+[GHSA-r257-vm5v-7wqc](https://github.com/taoensso/nippy/security/advisories/GHSA-r257-vm5v-7wqc):
+
+- BREAKING: uses Transit instead of Nippy to encode query parameters. `npy=`
+  query parameters from old URLs (e.g. bookmarks) are ignored.
+- Upgrades Nippy to 3.10.0
+
 ## 2.0.6 (2026-11-11)
 
 - biff.tasks: update default tailwind version to 4.3.5

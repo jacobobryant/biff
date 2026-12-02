@@ -114,10 +114,12 @@
   [handler]
   (impl.middleware/wrap-path-param-uuids handler))
 
-(defn wrap-nippy-params
-  "Decodes Nippy-encoded params from `path` and merges them into :params."
+(defn wrap-query-params
+  "Decodes Transit-encoded query params and merges them into :params."
   [handler]
-  (impl.middleware/wrap-nippy-params handler))
+  (impl.middleware/wrap-query-params handler))
+
+(def ^:deprecated wrap-nippy-params wrap-query-params)
 
 (defn wrap-resource
   "Serves files from the classpath.
