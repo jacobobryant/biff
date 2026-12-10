@@ -63,8 +63,8 @@ Use the `:biff.core/secret` schema for secrets.
 
 ## Tips / opinions
 
-- See [an example resources/config.edn](../../demo/resources/config.edn) from
-  the demo project.
+- See [an example resources/config.edn](https://github.com/jacobobryant/biff-starter/blob/main/resources/config.edn) from
+  the starter project.
 
 - Prefer flat, namespaced keys over namespaced config (`:foo.bar/baz "quux"`
   instead of `:foo {:bar {:baz "quux"}}`
