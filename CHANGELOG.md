@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.8 (2026-12-12)
+
+- biff.sqlite: fix litestream logs
+
 ## 2.0.7 (2026-12-02)
 
 Addresses Nippy vulnerabilities
