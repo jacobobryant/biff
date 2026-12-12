@@ -104,7 +104,7 @@
           (try
             (with-open [reader (io/reader (from-fn proc))]
               (doseq [line (line-seq reader)]
-                (log/log log-level "[litestream]" line)))
+                (log/log log-level (str "[litestream] " line))))
             (catch Exception e
               (log/error e "Error reading litestream output")))))))
     (Thread/sleep 1000)
